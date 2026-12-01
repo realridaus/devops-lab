@@ -17,3 +17,14 @@ df -h /
 echo ""
 echo "=== IP Address ==="
 hostname -I || ip -4 addr show scope global | awk '/inet / {print $2}'
+
+echo ""
+echo "=== Health Check ==="
+DISK_THRESHOLD=80
+DISK_USAGE=$(df -h / | awk 'NR==2 {gsub("%", "", $5); print $5}')
+
+if [ "$DISK_USAGE" -ge "$DISK_THRESHOLD" ]; then
+  echo "WARNING: Root disk usage is at ${DISK_USAGE}% (threshold: ${DISK_THRESHOLD}%)"
+else
+  echo "OK: Root disk usage is healthy at ${DISK_USAGE}% (threshold: ${DISK_THRESHOLD}%)"
+fi
