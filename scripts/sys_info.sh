@@ -3,6 +3,11 @@ set -euo pipefail
 
 DISK_THRESHOLD="${1:-80}"
 
+if ! [[ "$DISK_THRESHOLD" =~ ^[0-9]+$ ]]; then
+  echo "Error: Disk threshold must be a whole number (got '$DISK_THRESHOLD')" >&2
+  exit 2
+fi
+
 echo "=== System Info ==="
 echo "Hostname: $(hostname)"
 echo "OS:       $(uname -s) $(uname -r)"
