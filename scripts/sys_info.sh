@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+DISK_THRESHOLD="${1:-80}"
+
 echo "=== System Info ==="
 echo "Hostname: $(hostname)"
 echo "OS:       $(uname -s) $(uname -r)"
@@ -20,7 +22,6 @@ hostname -I || ip -4 addr show scope global | awk '/inet / {print $2}'
 
 echo ""
 echo "=== Health Check ==="
-DISK_THRESHOLD=80
 DISK_USAGE=$(df -h / | awk 'NR==2 {gsub("%", "", $5); print $5}')
 
 if [ "$DISK_USAGE" -ge "$DISK_THRESHOLD" ]; then
