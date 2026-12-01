@@ -25,6 +25,7 @@ DISK_USAGE=$(df -h / | awk 'NR==2 {gsub("%", "", $5); print $5}')
 
 if [ "$DISK_USAGE" -ge "$DISK_THRESHOLD" ]; then
   echo "WARNING: Root disk usage is at ${DISK_USAGE}% (threshold: ${DISK_THRESHOLD}%)"
+  exit 1
 else
   echo "OK: Root disk usage is healthy at ${DISK_USAGE}% (threshold: ${DISK_THRESHOLD}%)"
 fi
